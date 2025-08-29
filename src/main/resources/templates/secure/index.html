@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>All Courses</title>
+
+    <link rel="stylesheet" type="text/css" href="/css/index-css.css">
+</head>
+<body>
+
+<h1>All Courses</h1>
+
+<table>
+    <tr>
+        <th>Course ID</th>
+        <th>Title</th>
+        <th>Instructor</th>
+        <th>Price</th>
+        <th>Hours</th>
+        <th>Platform</th>
+        <th>Description</th>
+    </tr>
+
+    <tr th:each="course:${courseList}">
+        <td th:text="${course.courseId}">Title</td>
+        <td th:text="${course.courseTitle}">Title</td>
+        <td th:text="${course.instructor}">Instructor</td>
+        <td th:text="${course.price}">50.00</td>
+        <td th:text="${course.hours}">1</td>
+        <td th:text="${course.platform}">Platform</td>
+        <td th:text="${course.description}">Description</td>
+    </tr>
+</table>
+
+<div class="actions">
+    <a th:href="@{/insertCourse}">Insert Course</a>
+    <a th:href="@{/updateCourses}">Update Courses</a>
+    <a th:href="@{/secure/deleteCourses}">Delete Courses</a>
+    <a href="/logout">Logout</a>
+</div>
+</body>
+</html>

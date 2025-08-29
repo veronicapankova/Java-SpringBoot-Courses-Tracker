@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Course</title>
+
+    <link rel="stylesheet" type="text/css" href="/css/insert-update-delete-css.css">
+</head>
+<body>
+
+    <form method="post" action="" th:action="@{/secure/deleteCourses}" th:object="${course}">
+        <label>Course Id:</label>
+        <select th:field="*{courseId}">
+            <option th:each="c : ${courseList}"
+                    th:value="${c.courseId}"
+                    th:text="${c.courseId}">
+            </option>
+        </select><br>
+
+        <input type="submit" value="delete" th:formaction="@{/secure/deleteCourses}"/>
+    </form>
+
+</body>
+</html>

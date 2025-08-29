@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Insert Course</title>
+
+    <link rel="stylesheet" type="text/css" href="/css/insert-update-delete-css.css">
+</head>
+<body>
+<form method="post" action="" th:action="@{/insertCourse}" th:object="${course}">
+    <input type="hidden" name="courseId" th:field="*{courseId}" />
+
+    <label>Title:</label>
+    <input type="text" name="courseTitle" th:field="*{courseTitle}" />
+
+    <label>Category:</label>
+    <select th:field="*{courseCategory}">
+        <option th:each="c : ${categories}"
+                th:value="${c.categoryName}"
+                th:text="${c.categoryName}">
+        </option>
+    </select>
+
+    <label>Instructor:</label>
+    <input type="text" name="instructor" th:field="*{instructor}" />
+
+    <label>Price:</label>
+    <input type="number" step="0.01" name="price" th:field="*{price}" />
+
+    <label>Duration:</label>
+    <input type="number" step="0.01" name="hours" th:field="*{hours}" />
+
+    <label>Platform:</label>
+    <input type="text" name="platform" th:field="*{platform}" />
+
+    <label>Description:</label>
+    <input type="text" name="description" th:field="*{description}" />
+
+    <input type="submit" value="Insert" th:formaction="@{/insertCourse}"/>
+</form>
+</body>
+</html>
